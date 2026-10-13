@@ -19,3 +19,6 @@ class SessionStore:
             self._sessions.pop(token, None)
             return None
         return entry[0]
+
+    def invalidate(self, token):
+        self._sessions.pop(token, None)
