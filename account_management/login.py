@@ -4,7 +4,8 @@ MAX_FAILED_LOGINS = 3
 
 
 def login(repository, email, password, check_password):
-    account = repository.find_by_email(email)
+    # Safari autofill adds surrounding whitespace to the e-mail address
+    account = repository.find_by_email(email.strip())
     if account is None or account.state != AccountState.ACTIVE:
         return None
     if not check_password(account, password):
